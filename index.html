@@ -130,6 +130,15 @@ button{font:inherit}
 .month-btn:disabled{opacity:.4;cursor:default}
 .month-btn:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
 
+/* ---------- notices ---------- */
+#noticeWrap{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.notice-card{
+  background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow-sm);
+}
+.notice-card h3{font-size:16.5px;margin:0 0 8px;font-weight:900;color:var(--brand)}
+.notice-card .notice-text{margin:8px 0 0;color:var(--ink-2);font-size:15.5px}
+
 /* ---------- view tabs ---------- */
 .viewtabs{display:flex;gap:8px;margin:22px 0 0;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:5px}
 .viewtabs button{
@@ -344,6 +353,7 @@ footer p{margin:0 0 8px;color:var(--ink-2);font-size:15px}
 
   <!-- 一覧パネル -->
   <section id="panel-list" role="tabpanel" aria-labelledby="tab-list">
+    <div id="noticeWrap" class="hidden"></div>
     <div class="filters">
       <p class="flabel">申し込みの状態で絞り込む</p>
       <div class="chips" id="chips" role="group" aria-label="状態の絞り込み"></div>
@@ -512,6 +522,9 @@ var EVENTS = [
     desc:"地区総代会議です。総代の方が対象です。" },
   { id:16, y:2026, m:11, day:24, title:"畑活動", org:"nougyou", time:"時間はその都度変わります", venue:"小比企の畑（八王子市小比企町）", status:"open", page:null, apply:"phone",
     desc:"小比企の畑で作業を行う活動です。開始時間は天候や季節でその都度変わります。初めての方はまずお電話でお問い合わせください。詳細はそのときにお伝えします。" },
+  { id:17, y:2026, m:11, day:25, title:"なちゅらるきっちんず", org:"kitchen", time:"10:00〜14:30", venue:"新センター", status:"limited",
+    target:"メンバーの方", page:null, apply:"none",
+    desc:"商品の調理・試食・評価を行う活動です。メンバーの方が対象です。" },
   { id:18, y:2026, m:11, day:27, title:"お米工場へ見学に行こう！", org:"kome", time:"10:00〜13:00", venue:"集合：中央線 西八王子駅改札（見学先：マゴメ工場）", status:"open",
     deadline:{ y:2026, m:11, d:13 }, page:"https://www.shizenha-club.com/news_post/santyokumai/", apply:"page",
     fee:"2,500円（ランチ代・当日集金）", capacity:"15名（多数の場合は抽選）",
@@ -530,8 +543,50 @@ EVENTS.forEach(function(ev){
 });
 refreshStatuses();
 
+/* ---------- 2026年12月の活動（フォーム入力より） ---------- */
+var EVENTS_2026_12 = [
+  { id:20, y:2026, m:12, day:1, title:"畑活動", org:"nougyou", kind:"open", time:"時間はその都度変わります", venue:"小比企の畑（八王子市小比企町）", status:"open", page:null, apply:"phone",
+    desc:"馬鈴薯収穫などの畑作業を行います。開始時間は天候や季節でその都度変わります。初めての方はまずお電話でお問い合わせください。詳細はそのときにお伝えします。" },
+  { id:21, y:2026, m:12, day:5, title:"多摩市消費生活フォーラム くらしアップデートフェア", short:"着色料の展示出展", org:"try", kind:"free", time:"10:00〜16:00", venue:"ベルブ永山", status:"free", page:null, apply:"none",
+    fee:"無料（一部有料）",
+    desc:"添加物の着色料を模造紙にまとめて、3階ギャラリーにて展示します" },
+  { id:22, y:2026, m:12, day:5, title:"ニンジン収穫体験", org:"mama", kind:"limited", time:"10:00〜12:00", venue:"生産者の森さんの畑", status:"limited", page:null, apply:"none",
+    target:"ママくらぶメンバー限定", fee:"購入するニンジンの量による",
+    belongings:"畑作業ができる格好、水筒、お金、持ち帰り用袋",
+    desc:"森さんの畑で人参収穫体験と稲わら細工をします。天候によっては12月4日に開催します" },
+  { id:23, y:2026, m:12, day:6, title:"多摩市消費生活フォーラム くらしアップデートフェア", short:"着色料の展示出展", org:"try", kind:"free", time:"10:00〜16:00", venue:"ベルブ永山", status:"free", page:null, apply:"none",
+    fee:"無料（一部有料）",
+    desc:"添加物の着色料を模造紙にまとめて展示します" },
+  { id:24, y:2026, m:12, day:8, title:"畑活動", org:"nougyou", kind:"open", time:"時間はその都度変わります", venue:"小比企の畑（八王子市小比企町）", status:"open", page:null, apply:"phone",
+    desc:"馬鈴薯収穫などの畑作業を行います。開始時間は天候や季節でその都度変わります。初めての方はまずお電話でお問い合わせください。詳細はそのときにお伝えします。" },
+  { id:25, y:2026, m:12, day:15, title:"畑活動", org:"nougyou", kind:"open", time:"時間はその都度変わります", venue:"小比企の畑（八王子市小比企町）", status:"open", page:null, apply:"phone",
+    desc:"馬鈴薯収穫などの畑作業を行います。開始時間は天候や季節でその都度変わります。初めての方はまずお電話でお問い合わせください。詳細はそのときにお伝えします。" },
+  { id:26, y:2026, m:12, day:22, title:"畑活動", org:"nougyou", kind:"open", time:"時間はその都度変わります", venue:"小比企の畑（八王子市小比企町）", status:"open", page:null, apply:"phone",
+    desc:"馬鈴薯収穫などの畑作業を行います。開始時間は天候や季節でその都度変わります。初めての方はまずお電話でお問い合わせください。詳細はそのときにお伝えします。" }
+];
+
+/* ---------- 2027年2月の活動（フォーム入力より） ---------- */
+var EVENTS_2027_02 = [
+  { id:27, y:2027, m:2, day:21, title:"多摩市共催お料理会", short:"おから料理", org:"try", kind:"open", time:"10:00〜12:00", venue:"ベルブ永山4階調理室", status:"open", page:null, apply:"list",
+    deadline:{ y:2027, m:1, d:24 }, fee:"700円（材料費込み）", capacity:"10名",
+    belongings:"エプロン、三角巾、手拭き、布巾、台布巾",
+    desc:"フードロスの観点から、おからを使ってピザとサラダを作りながら情報交換をしましょう" }
+];
+
+/* ---------- 開催予定のお知らせ（日程未定の告知） ---------- */
+var NOTICES_BY_KEY = {};
+NOTICES_BY_KEY[monthKey(2027, 2)] = [
+  { org:"kome", text:"2月に活動を予定しています。日程は決まり次第、こちらに載せます" }
+];
+
 var EVENTS_BY_KEY = {};
 EVENTS_BY_KEY[monthKey(2026, 11)] = EVENTS;
+EVENTS_BY_KEY[monthKey(2026, 12)] = EVENTS_2026_12;
+EVENTS_BY_KEY[monthKey(2027, 2)] = EVENTS_2027_02;
+/* 全月分の状態を実日付で再判定する */
+Object.keys(EVENTS_BY_KEY).forEach(function(k){
+  EVENTS_BY_KEY[k].forEach(function(ev){ ev.status = computeStatus(ev); });
+});
 var CUR_EVENTS = EVENTS_BY_KEY[monthKey(curY(), curM())] || [];
 
 var STATUS_LABEL = { open:"受付中", free:"申込不要", limited:"対象者のみ", closed:"受付終了", ended:"開催終了" };
@@ -812,7 +867,7 @@ function buildCalendar(){
       evs.forEach(function(ev){
         var org = ORGS[ev.org];
         var done = (ev.status === "ended" || ev.status === "closed") ? " done" : "";
-        inner += '<span class="cal-chip' + done + '" style="border-left-color:' + org.color + '">' + esc(ev.title) + "</span>";
+        inner += '<span class="cal-chip' + done + '" style="border-left-color:' + org.color + '">' + esc(ev.short || ev.title) + "</span>";
       });
       if(evs.length){
         inner += '<span class="cal-dots">' + evs.map(function(ev){ return '<i style="background:' + ORGS[ev.org].color + '"></i>'; }).join("") + "</span>";
@@ -933,6 +988,28 @@ function bindCards(){
   });
 }
 
+/* ---------- 開催予定のお知らせ ---------- */
+function renderNotices(){
+  var wrap = document.getElementById("noticeWrap");
+  if(!wrap) return;
+  var list = NOTICES_BY_KEY[monthKey(curY(), curM())] || [];
+  if(list.length === 0){
+    wrap.innerHTML = "";
+    wrap.classList.add("hidden");
+    return;
+  }
+  wrap.classList.remove("hidden");
+  wrap.innerHTML = list.map(function(n){
+    var org = ORGS[n.org];
+    var html = '<div class="notice-card">';
+    html += "<h3>開催予定のお知らせ</h3>";
+    html += '<span class="org-pill"><span class="org-dot" style="background:' + org.color + '"></span>' + esc(org.name) + "</span>";
+    html += '<p class="notice-text">' + esc(n.text) + "</p>";
+    html += "</div>";
+    return html;
+  }).join("");
+}
+
 /* ---------- month navigation ---------- */
 var prevMonthBtn = document.getElementById("prevMonthBtn");
 var nextMonthBtn = document.getElementById("nextMonthBtn");
@@ -955,6 +1032,7 @@ function setMonth(idx){
   CUR_EVENTS = EVENTS_BY_KEY[monthKey(curY(), curM())] || [];
   selectedDay = isTodayInCurMonth() ? TODAY.d : 1;
   updateMonthUI();
+  renderNotices();
   buildChips();
   buildOrgSelect();
   renderSummary();
@@ -988,6 +1066,7 @@ wrapEl.addEventListener("touchend", function(e){
 
 /* ---------- init ---------- */
 updateMonthUI();
+renderNotices();
 buildChips();
 buildOrgSelect();
 renderSummary();
