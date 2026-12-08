@@ -606,9 +606,9 @@ function cardHTML(ev){
   return html;
 }
 
-function renderCards(el, list){
+function renderCards(el, list, emptyMsg){
   if(list.length === 0){
-    el.innerHTML = '<div class="empty-box">条件に合う活動はありません。絞り込みを変えてお試しください。</div>';
+    el.innerHTML = '<div class="empty-box">' + emptyMsg + '</div>';
     return;
   }
   el.innerHTML = list.map(cardHTML).join("");
@@ -703,8 +703,8 @@ function applyFilters(){
   pastWrap.classList.remove("hidden");
   var upcoming = CUR_EVENTS.filter(function(e){ return e.status !== "ended"; });
   var past = CUR_EVENTS.filter(function(e){ return e.status === "ended"; });
-  renderCards(upcomingList, upcoming);
-  renderCards(pastList, past);
+  renderCards(upcomingList, upcoming, "これからの活動は現在ありません。");
+  renderCards(pastList, past, "終了した活動はありません。");
   resultLine.textContent = curM() + "月の活動 全" + CUR_EVENTS.length + "件（これから " + upcoming.length + "件／終了 " + past.length + "件）";
   syncPastToggle();
   bindCards();
