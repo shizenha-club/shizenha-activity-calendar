@@ -146,28 +146,9 @@ button{font:inherit}
   font-weight:800;font-size:16.5px;cursor:pointer;padding:10px 8px;
 }
 .viewtabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);box-shadow:var(--shadow-sm)}
-.viewtabs button:focus-visible,.chip:focus-visible,.card-btn:focus-visible,.cal-cell:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+.viewtabs button:focus-visible,.card-btn:focus-visible,.cal-cell:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
 
-/* ---------- filters ---------- */
-.filters{margin-top:18px}
-.filters .flabel{font-size:13.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;margin:0 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  min-height:44px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);
-  border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer;
-  display:inline-flex;align-items:center;gap:7px;
-}
-.chip .cnt{font-size:13px;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:0 8px;line-height:1.7;font-weight:800}
-.chip[aria-pressed="true"]{background:var(--accent-dark);border-color:var(--accent-dark);color:#FFFDF7}
-.chip[aria-pressed="true"] .cnt{background:rgba(255,255,255,.22);border-color:transparent;color:#FFFDF7}
-@media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:#1E2A18}}
-.orgrow{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.orgrow label{font-size:14.5px;font-weight:800}
-.orgrow select{
-  min-height:48px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);
-  background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;padding:8px 12px;max-width:100%;
-}
-.result-line{margin:14px 2px 0;font-size:14.5px;color:var(--muted);font-weight:700}
+.result-line{margin:18px 2px 0;font-size:14.5px;color:var(--muted);font-weight:700}
 
 /* ---------- event cards ---------- */
 .list{margin-top:12px;display:flex;flex-direction:column;gap:12px}
@@ -354,24 +335,12 @@ footer p{margin:0 0 8px;color:var(--ink-2);font-size:15px}
   <!-- 一覧パネル -->
   <section id="panel-list" role="tabpanel" aria-labelledby="tab-list">
     <div id="noticeWrap" class="hidden"></div>
-    <div class="filters">
-      <p class="flabel">申し込みの状態で絞り込む</p>
-      <div class="chips" id="chips" role="group" aria-label="状態の絞り込み"></div>
-      <div class="orgrow">
-        <label for="orgSelect">主催者で絞り込む</label>
-        <select id="orgSelect"></select>
-      </div>
-      <p class="result-line" id="resultLine" aria-live="polite"></p>
-    </div>
+    <p class="result-line" id="resultLine" aria-live="polite"></p>
 
     <div id="upcomingWrap">
       <h2 class="section-head" id="upcomingHead">今日と、これからの活動</h2>
       <p class="section-note" id="upcomingNote">タップすると詳細が開きます。</p>
       <div class="list" id="upcomingList"></div>
-    </div>
-
-    <div id="filteredWrap" class="hidden">
-      <div class="list" id="filteredList"></div>
     </div>
 
     <div id="pastWrap">
@@ -710,61 +679,11 @@ function renderSummary(){
   updateUpcomingNote(todayWd);
 }
 
-/* ---------- filters ---------- */
-var FILTERS = [
-  { key:"all", label:"すべて", test:function(){ return true; } },
-  { key:"open", label:"申込受付中", test:function(e){ return e.status==="open"; } },
-  { key:"free", label:"申込不要", test:function(e){ return e.status==="free"; } },
-  { key:"limited", label:"対象者限定", test:function(e){ return e.status==="limited"; } },
-  { key:"done", label:"終了・受付終了", test:function(e){ return e.status==="closed" || e.status==="ended"; } }
-];
-var activeFilter = "all";
-var activeOrg = "all";
-
-var chipsEl = document.getElementById("chips");
-var orgSelect = document.getElementById("orgSelect");
-
-function buildChips(){
-  chipsEl.innerHTML = "";
-  FILTERS.forEach(function(f){
-    var n = CUR_EVENTS.filter(f.test).length;
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip";
-    b.setAttribute("data-filter", f.key);
-    b.setAttribute("aria-pressed", f.key === activeFilter ? "true" : "false");
-    b.innerHTML = esc(f.label) + ' <span class="cnt">' + n + "件</span>";
-    b.addEventListener("click", function(){
-      activeFilter = f.key;
-      buildChips();
-      applyFilters();
-    });
-    chipsEl.appendChild(b);
-  });
-}
-
-function buildOrgSelect(){
-  orgSelect.innerHTML = "";
-  var allOpt = document.createElement("option");
-  allOpt.value = "all"; allOpt.textContent = "すべての主催者";
-  orgSelect.appendChild(allOpt);
-  Object.keys(ORGS).forEach(function(k){
-    var n = CUR_EVENTS.filter(function(e){ return e.org === k; }).length;
-    var o = document.createElement("option");
-    o.value = k; o.textContent = ORGS[k].name + "（" + n + "件）";
-    orgSelect.appendChild(o);
-  });
-  orgSelect.value = activeOrg;
-  if(orgSelect.value !== activeOrg){ activeOrg = "all"; orgSelect.value = "all"; }
-}
-orgSelect.addEventListener("change", function(){ activeOrg = orgSelect.value; applyFilters(); });
-
+/* ---------- list rendering (no filters: always show all) ---------- */
 var upcomingList = document.getElementById("upcomingList");
 var pastList = document.getElementById("pastList");
-var filteredList = document.getElementById("filteredList");
 var upcomingWrap = document.getElementById("upcomingWrap");
 var pastWrap = document.getElementById("pastWrap");
-var filteredWrap = document.getElementById("filteredWrap");
 var resultLine = document.getElementById("resultLine");
 
 function syncPastToggle(){
@@ -776,35 +695,18 @@ function applyFilters(){
   if(CUR_EVENTS.length === 0){
     upcomingWrap.classList.remove("hidden");
     pastWrap.classList.add("hidden");
-    filteredWrap.classList.add("hidden");
     upcomingList.innerHTML = '<div class="empty-box">' + curM() + "月の活動は、入り次第こちらに載せます。入力の締切は毎月20日です</div>";
     resultLine.textContent = curMonthLabel() + "の活動は準備中です";
     return;
   }
-  var f = FILTERS.filter(function(x){ return x.key === activeFilter; })[0];
-  var isDefault = (activeFilter === "all" && activeOrg === "all");
-  if(isDefault){
-    upcomingWrap.classList.remove("hidden");
-    pastWrap.classList.remove("hidden");
-    filteredWrap.classList.add("hidden");
-    var upcoming = CUR_EVENTS.filter(function(e){ return e.status !== "ended"; });
-    var past = CUR_EVENTS.filter(function(e){ return e.status === "ended"; });
-    renderCards(upcomingList, upcoming);
-    renderCards(pastList, past);
-    resultLine.textContent = curM() + "月の活動 全" + CUR_EVENTS.length + "件（これから " + upcoming.length + "件／終了 " + past.length + "件）";
-    syncPastToggle();
-    bindCards();
-    return;
-  }
-  upcomingWrap.classList.add("hidden");
-  pastWrap.classList.add("hidden");
-  filteredWrap.classList.remove("hidden");
-  var list = CUR_EVENTS.filter(function(e){
-    return f.test(e) && (activeOrg === "all" || e.org === activeOrg);
-  });
-  renderCards(filteredList, list);
-  var orgName = activeOrg === "all" ? "すべての主催者" : ORGS[activeOrg].name;
-  resultLine.textContent = "「" + f.label + "」×「" + orgName + "」で " + list.length + "件";
+  upcomingWrap.classList.remove("hidden");
+  pastWrap.classList.remove("hidden");
+  var upcoming = CUR_EVENTS.filter(function(e){ return e.status !== "ended"; });
+  var past = CUR_EVENTS.filter(function(e){ return e.status === "ended"; });
+  renderCards(upcomingList, upcoming);
+  renderCards(pastList, past);
+  resultLine.textContent = curM() + "月の活動 全" + CUR_EVENTS.length + "件（これから " + upcoming.length + "件／終了 " + past.length + "件）";
+  syncPastToggle();
   bindCards();
 }
 
@@ -1033,8 +935,6 @@ function setMonth(idx){
   selectedDay = isTodayInCurMonth() ? TODAY.d : 1;
   updateMonthUI();
   renderNotices();
-  buildChips();
-  buildOrgSelect();
   renderSummary();
   buildCalendar();
   renderDayPanel();
@@ -1067,8 +967,6 @@ wrapEl.addEventListener("touchend", function(e){
 /* ---------- init ---------- */
 updateMonthUI();
 renderNotices();
-buildChips();
-buildOrgSelect();
 renderSummary();
 buildCalendar();
 renderDayPanel();
