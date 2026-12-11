@@ -177,6 +177,7 @@ button{font:inherit}
 .st-free{background:var(--surface-2);border:1.5px solid var(--accent);color:var(--accent-dark)}
 .st-limited{background:var(--gray-soft);color:var(--ink-2);border:1px solid var(--line-strong)}
 .st-closed,.st-ended{background:var(--gray-soft);color:var(--muted);border:1px solid var(--line)}
+.st-soon{background:var(--surface-2);border:1.5px dashed var(--accent);color:var(--accent-dark)}
 @media (prefers-color-scheme: dark){.st-open{color:#16210F}}
 .card h3{font-size:18.5px;line-height:1.45;margin:0 0 8px;font-weight:800}
 .meta{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--ink-2)}
@@ -434,6 +435,7 @@ function computeStatus(ev){
   if(TODAY_DATE > evDate) return "ended";
   if(ev.kind === "limited") return "limited";
   if(ev.kind === "free") return "free";
+  if(ev.kind === "soon") return "soon";
   var dl = deadlineDateObj(ev);
   if(dl && TODAY_DATE > dl) return "closed";
   return "open";
@@ -536,6 +538,10 @@ var EVENTS_2026_12 = [
 
 /* ---------- 2027年2月の活動（フォーム入力より） ---------- */
 var EVENTS_2027_02 = [
+  { id:28, y:2027, m:2, day:4, title:"生協ネットワーク21 合同平和学習会", short:"平和学習会", org:"club", kind:"soon", time:"10:00〜12:00", venue:"オンライン", status:"soon", page:null, apply:"none",
+    desc:"生協ネットワーク21の合同平和学習会です。講師は小林エリカさん。オンラインで開催します。申込方法は決まり次第、こちらでお知らせします。" },
+  { id:29, y:2027, m:2, day:20, title:"くらしの学習会", short:"くらしの学習会", org:"club", kind:"soon", time:"10:00〜11:50", venue:"町田市文化交流センター（JR町田駅直結）", status:"soon", page:null, apply:"none",
+    desc:"自然派くらぶ・やまゆり生協・ナチュラルコープヨコハマの3生協で共催する学習会です。テーマは「おいしくて安心な豚肉、これからも食べられる？」。講師は丹沢農場 代表取締役の松下 龍さんと、獣医師の井上さんです。申込方法は決まり次第、こちらでお知らせします。" },
   { id:27, y:2027, m:2, day:21, title:"多摩市共催お料理会", short:"おから料理", org:"try", kind:"open", time:"10:00〜12:00", venue:"ベルブ永山4階調理室", status:"open", page:null, apply:"list",
     deadline:{ y:2027, m:1, d:24 }, fee:"700円（材料費込み）", capacity:"10名",
     belongings:"エプロン、三角巾、手拭き、布巾、台布巾",
@@ -558,7 +564,7 @@ Object.keys(EVENTS_BY_KEY).forEach(function(k){
 });
 var CUR_EVENTS = EVENTS_BY_KEY[monthKey(curY(), curM())] || [];
 
-var STATUS_LABEL = { open:"受付中", free:"申込不要", limited:"対象者のみ", closed:"受付終了", ended:"開催終了" };
+var STATUS_LABEL = { open:"受付中", free:"申込不要", limited:"対象者のみ", closed:"受付終了", ended:"開催終了", soon:"申込は後日" };
 
 var ICON_CLOCK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 var ICON_PIN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
@@ -847,6 +853,8 @@ function sheetHTML(ev){
     var who = ev.target ? ev.target : "対象の方";
     html += '<div class="status-banner">この活動は' + esc(who) + "のみご参加いただけます</div>";
     html += '<p class="note-box">一般の申し込みは受け付けていません。対象の方には別途ご案内しています。</p>';
+  } else if(ev.status === "soon"){
+    html += '<div class="status-banner">申込方法は決まり次第、こちらでお知らせします</div>';
   } else if(ev.status === "free"){
     html += '<div class="status-banner">申込は不要です。当日、会場へお越しください</div>';
   } else if(ev.status === "closed"){
