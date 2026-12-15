@@ -530,10 +530,20 @@ var EVENTS_2026_12 = [
     desc:"添加物の着色料を模造紙にまとめて展示します" },
   { id:24, y:2026, m:12, day:8, title:"畑活動", org:"nougyou", kind:"open", time:"時間はその都度変わります", venue:"小比企の畑（八王子市小比企町）", status:"open", page:null, apply:"phone",
     desc:"馬鈴薯収穫などの畑作業を行います。開始時間は天候や季節でその都度変わります。初めての方はまずお電話でお問い合わせください。詳細はそのときにお伝えします。" },
+  { id:30, y:2026, m:12, day:9, title:"なちゅらるきっちんず", short:"新商品評価", org:"kitchen", kind:"limited", time:"10:00〜14:00", venue:"八王子センター2階調理室・会議室", status:"limited", page:null, apply:"none",
+    target:"メンバーの方",
+    desc:"カタログ掲載前の新商品を試作、試食して評価します。毎月第2水曜日に開催しています" },
   { id:25, y:2026, m:12, day:15, title:"畑活動", org:"nougyou", kind:"open", time:"時間はその都度変わります", venue:"小比企の畑（八王子市小比企町）", status:"open", page:null, apply:"phone",
     desc:"馬鈴薯収穫などの畑作業を行います。開始時間は天候や季節でその都度変わります。初めての方はまずお電話でお問い合わせください。詳細はそのときにお伝えします。" },
   { id:26, y:2026, m:12, day:22, title:"畑活動", org:"nougyou", kind:"open", time:"時間はその都度変わります", venue:"小比企の畑（八王子市小比企町）", status:"open", page:null, apply:"phone",
     desc:"馬鈴薯収穫などの畑作業を行います。開始時間は天候や季節でその都度変わります。初めての方はまずお電話でお問い合わせください。詳細はそのときにお伝えします。" }
+];
+
+/* ---------- 2027年1月の活動（フォーム入力より） ---------- */
+var EVENTS_2027_01 = [
+  { id:31, y:2027, m:1, day:13, title:"なちゅらるきっちんず", short:"新商品評価", org:"kitchen", kind:"limited", time:"10:00〜14:00", venue:"八王子センター2階調理室・会議室", status:"limited", page:null, apply:"none",
+    target:"メンバーの方",
+    desc:"カタログ掲載前の新商品を試作、試食して評価します。毎月第2水曜日に開催しています" }
 ];
 
 /* ---------- 2027年2月の活動（フォーム入力より） ---------- */
@@ -542,7 +552,10 @@ var EVENTS_2027_02 = [
     desc:"生協ネットワーク21の合同平和学習会です。講師は小林エリカさん。オンラインで開催します。申込方法は決まり次第、こちらでお知らせします。" },
   { id:29, y:2027, m:2, day:20, title:"くらしの学習会", short:"くらしの学習会", org:"club", kind:"soon", time:"10:00〜11:50", venue:"町田市文化交流センター（JR町田駅直結）", status:"soon", page:null, apply:"none",
     desc:"自然派くらぶ・やまゆり生協・ナチュラルコープヨコハマの3生協で共催する学習会です。テーマは「おいしくて安心な豚肉、これからも食べられる？」。講師は丹沢農場 代表取締役の松下 龍さんと、獣医師の井上さんです。申込方法は決まり次第、こちらでお知らせします。" },
-  { id:27, y:2027, m:2, day:21, title:"多摩市共催お料理会", short:"おから料理", org:"try", kind:"open", time:"10:00〜12:00", venue:"ベルブ永山4階調理室", status:"open", page:null, apply:"list",
+  { id:32, y:2027, m:2, day:10, title:"なちゅらるきっちんず", short:"新商品評価", org:"kitchen", kind:"limited", time:"10:00〜14:00", venue:"八王子センター2階調理室・会議室", status:"limited", page:null, apply:"none",
+    target:"メンバーの方",
+    desc:"カタログ掲載前の新商品を試作、試食して評価します。毎月第2水曜日に開催しています" },
+  { id:27, y:2027, m:2, day:21, title:"多摩市共催お料理会", short:"おから料理", org:"try", kind:"open", time:"10:00〜12:00", venue:"ベルブ永山4階調理室", status:"open", page:"https://www.shizenha-club.com/news_post/areamachida/", apply:"page",
     deadline:{ y:2027, m:1, d:24 }, fee:"700円（材料費込み）", capacity:"10名",
     belongings:"エプロン、三角巾、手拭き、布巾、台布巾",
     desc:"フードロスの観点から、おからを使ってピザとサラダを作りながら情報交換をしましょう" }
@@ -551,12 +564,13 @@ var EVENTS_2027_02 = [
 /* ---------- 開催予定のお知らせ（日程未定の告知） ---------- */
 var NOTICES_BY_KEY = {};
 NOTICES_BY_KEY[monthKey(2027, 2)] = [
-  { org:"kome", text:"2月に活動を予定しています。日程は決まり次第、こちらに載せます" }
+  { org:"kome", text:"2月に「たんげめぇ はれわたりのお寿司を食べよう」生産者交流会を予定しています。日程は決まり次第、こちらに載せます" }
 ];
 
 var EVENTS_BY_KEY = {};
 EVENTS_BY_KEY[monthKey(2026, 11)] = EVENTS;
 EVENTS_BY_KEY[monthKey(2026, 12)] = EVENTS_2026_12;
+EVENTS_BY_KEY[monthKey(2027, 1)] = EVENTS_2027_01;
 EVENTS_BY_KEY[monthKey(2027, 2)] = EVENTS_2027_02;
 /* 全月分の状態を実日付で再判定する */
 Object.keys(EVENTS_BY_KEY).forEach(function(k){
