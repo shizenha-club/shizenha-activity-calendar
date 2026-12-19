@@ -122,6 +122,11 @@ button{font:inherit}
   color:var(--ink);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;
 }
 .deadline-alert .dot{color:var(--tomato)}
+.future-months{margin-top:12px}
+.future-months .fm-head{font-size:14px;font-weight:800;color:var(--brand);margin:0 0 6px}
+.future-month{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;min-height:48px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700;font-size:15.5px;cursor:pointer;margin-top:8px}
+.future-month .fm-count{color:var(--accent-dark);font-weight:900;white-space:nowrap}
+.future-month:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
 
 /* ---------- month nav ---------- */
 .month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
@@ -674,12 +679,39 @@ function renderSummary(){
     if(list.length === 0) return "現在はありません";
     return list.map(function(ev){ return ev.m + "月" + ev.day + "日（" + wdLabel(ev.y, ev.m, ev.day) + "）「" + ev.title + "」（" + ev.venue + "）— 当日、会場へお越しください"; }).join("／");
   }
+  /* 来月以降で申し込める活動・申込不要の活動（月をまたいで気づけるように） */
+  function futureMonthsHTML(){
+    var lines = "";
+    for(var i = curIdx + 1; i < MONTHS.length; i++){
+      var evs = EVENTS_BY_KEY[monthKey(MONTHS[i].y, MONTHS[i].m)] || [];
+      var o = evs.filter(function(e){ return e.status === "open"; }).length;
+      var f = evs.filter(function(e){ return e.status === "free"; }).length;
+      if(o === 0 && f === 0) continue;
+      var parts = [];
+      if(o > 0) parts.push("申し込める活動 " + o + "件");
+      if(f > 0) parts.push("申込不要 " + f + "件");
+      lines += '<button type="button" class="future-month" data-month-idx="' + i + '"><span>' + MONTHS[i].y + "年" + MONTHS[i].m + '月</span><span class="fm-count">' + parts.join("・") + " ›</span></button>";
+    }
+    if(!lines) return "";
+    return '<div class="future-months"><p class="fm-head">来月以降の活動</p>' + lines + "</div>";
+  }
+  function bindFutureMonths(){
+    var btns = el.querySelectorAll("[data-month-idx]");
+    for(var i = 0; i < btns.length; i++){
+      btns[i].addEventListener("click", function(){
+        setMonth(parseInt(this.getAttribute("data-month-idx"), 10));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  }
   var html = "";
   html += '<p class="today-line">● 今日は ' + TODAY.m + "月" + TODAY.d + "日（" + todayWd + "）です</p>";
   if(CUR_EVENTS.length === 0){
     html += "<h2>" + curM() + "月の活動は準備中です</h2>";
     html += "<p>" + curM() + "月の活動は、入り次第こちらに載せます。入力の締切は毎月20日です。</p>";
+    html += futureMonthsHTML();
     el.innerHTML = html;
+    bindFutureMonths();
     updateUpcomingNote(todayWd);
     return;
   }
@@ -706,7 +738,9 @@ function renderSummary(){
     var leftText = left > 0 ? "あと" + left + "日" : (left === 0 ? "本日締切" : "");
     html += '<div class="deadline-alert"><span class="dot">●</span> 締切間近：' + esc(names) + "は、申込締切が " + nearest.deadline.m + "月" + nearest.deadline.d + "日（" + dlWd + "）" + (leftText ? "・" + leftText : "") + "です。</div>";
   }
+  html += futureMonthsHTML();
   el.innerHTML = html;
+  bindFutureMonths();
   updateUpcomingNote(todayWd);
 }
 
