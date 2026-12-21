@@ -546,9 +546,9 @@ var EVENTS_2026_12 = [
 
 /* ---------- 2027年1月の活動（フォーム入力より） ---------- */
 var EVENTS_2027_01 = [
-  { id:31, y:2027, m:1, day:13, title:"なちゅらるきっちんず", short:"新商品評価", org:"kitchen", kind:"limited", time:"10:00〜14:00", venue:"八王子センター2階調理室・会議室", status:"limited", page:null, apply:"none",
-    target:"メンバーの方",
-    desc:"カタログ掲載前の新商品を試作、試食して評価します。毎月第2水曜日に開催しています" }
+  { id:31, y:2027, m:1, day:13, title:"なちゅらるきっちんず", short:"商品試食・評価", org:"kitchen", kind:"limited", time:"10:00〜14:00", venue:"八王子センター2階調理室・会議室", status:"limited", page:null, apply:"none",
+    target:"メンバーの方", belongings:"エプロン、三角巾、筆記用具",
+    desc:"新商品の試作・試食・評価をし、カタログ作成に協力する。毎月第2水曜日に開催しています" }
 ];
 
 /* ---------- 2027年2月の活動（フォーム入力より） ---------- */
@@ -559,9 +559,9 @@ var EVENTS_2027_02 = [
     desc:"ハッピーKosmos×町田いぬねこ守り手ネットワークのペット防災です。町田市防災課との協同で開催します。詳細は決まり次第、こちらでお知らせします。" },
   { id:29, y:2027, m:2, day:20, title:"くらしの学習会", short:"くらしの学習会", org:"club", kind:"soon", time:"10:00〜11:50", venue:"町田市文化交流センター（JR町田駅直結）", status:"soon", page:null, apply:"none",
     desc:"自然派くらぶ・やまゆり生協・ナチュラルコープヨコハマの3生協で共催する学習会です。テーマは「おいしくて安心な豚肉、これからも食べられる？」。講師は丹沢農場 代表取締役の松下 龍さんと、獣医師の井上さんです。申込方法は決まり次第、こちらでお知らせします。" },
-  { id:32, y:2027, m:2, day:10, title:"なちゅらるきっちんず", short:"新商品評価", org:"kitchen", kind:"limited", time:"10:00〜14:00", venue:"八王子センター2階調理室・会議室", status:"limited", page:null, apply:"none",
-    target:"メンバーの方",
-    desc:"カタログ掲載前の新商品を試作、試食して評価します。毎月第2水曜日に開催しています" },
+  { id:32, y:2027, m:2, day:10, title:"なちゅらるきっちんず", short:"商品試食・評価", org:"kitchen", kind:"limited", time:"10:00〜14:00", venue:"八王子センター2階調理室・会議室", status:"limited", page:null, apply:"none",
+    target:"メンバーの方", belongings:"エプロン、三角巾、筆記用具",
+    desc:"新商品の試作・試食・評価をし、カタログ作成に協力する。毎月第2水曜日に開催しています" },
   { id:27, y:2027, m:2, day:21, title:"多摩市共催お料理会", short:"おから料理", org:"try", kind:"open", time:"10:00〜12:00", venue:"ベルブ永山4階調理室", status:"open", page:"https://www.shizenha-club.com/news_post/areamachida/", apply:"page",
     deadline:{ y:2027, m:1, d:24 }, fee:"700円（材料費込み）", capacity:"10名",
     belongings:"エプロン、三角巾、手拭き、布巾、台布巾",
@@ -570,6 +570,12 @@ var EVENTS_2027_02 = [
 
 /* ---------- 2027年3月の活動 ---------- */
 var EVENTS_2027_03 = [
+  { id:36, y:2027, m:3, day:8, title:"たんげめぇ はれわたりのお寿司を食べよう", short:"生産者交流会", org:"kome", kind:"open", time:"10:30〜13:00", venue:"生協 2階会議室", status:"open", page:null, apply:"phone",
+    deadline:{ y:2027, m:2, d:19 }, fee:"2,000円（子供も同額）", capacity:"25名", belongings:"筆記用具",
+    desc:"元寿司職人 あきもと農園ご主人に巻き物と寿司2巻を作っていただき交流会をします" },
+  { id:37, y:2027, m:3, day:10, title:"なちゅらるきっちんず", short:"商品試食・評価", org:"kitchen", kind:"limited", time:"10:00〜14:00", venue:"八王子センター2階調理室・会議室", status:"limited", page:null, apply:"none",
+    target:"メンバーの方", belongings:"エプロン、三角巾、筆記用具",
+    desc:"新商品の試作・試食・評価をし、カタログ作成に協力する。毎月第2水曜日に開催しています" },
   { id:34, y:2027, m:3, day:13, title:"自然派マルシェ", short:"自然派マルシェ", org:"club", kind:"free", time:"11:00〜16:00（予定）", venue:"三井アウトレットパーク多摩南大沢", status:"free", page:null, apply:"none",
     desc:"生産者・地域・組合員ブース・ペットブース、計20店舗を予定しています。詳細が決まりましたら、こちらでお知らせします。皆さまの来場お待ちしております！" },
   { id:35, y:2027, m:3, day:14, title:"自然派マルシェ", short:"自然派マルシェ", org:"club", kind:"free", time:"11:00〜16:00（予定）", venue:"三井アウトレットパーク多摩南大沢", status:"free", page:null, apply:"none",
@@ -578,9 +584,6 @@ var EVENTS_2027_03 = [
 
 /* ---------- 開催予定のお知らせ（日程未定の告知） ---------- */
 var NOTICES_BY_KEY = {};
-NOTICES_BY_KEY[monthKey(2027, 2)] = [
-  { org:"kome", text:"2月に「たんげめぇ はれわたりのお寿司を食べよう」生産者交流会を予定しています。日程は決まり次第、こちらに載せます" }
-];
 
 var EVENTS_BY_KEY = {};
 EVENTS_BY_KEY[monthKey(2026, 11)] = EVENTS;
